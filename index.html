@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Production Dashboard</title>
+    <style>
+        /* Force the dashboard to occupy the entire screen beautifully */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Your Clean Live Google Sheets Link -->
+    <iframe id="liveDashboard" src="https://google.com"></iframe>
+
+    <script>
+        // Force the iframe canvas to silently pull fresh data every 30 seconds
+        setInterval(function() {
+            var iframe = document.getElementById('liveDashboard');
+            
+            // Appending a random timestamp parameter tricks the browser cache 
+            // into fetching a brand new version of the sheet immediately.
+            var baseSrc = "https://google.com";
+            iframe.src = baseSrc + "&cachebust=" + new Date().getTime();
+            
+            console.log("Dashboard refreshed at: " + new Date().toLocaleTimeString());
+        }, 30000); // 30000 milliseconds = 30 seconds
+    </script>
+
+</body>
+</html>
