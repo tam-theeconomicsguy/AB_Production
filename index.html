@@ -24,16 +24,17 @@
 <body>
 
     <!-- Your Clean Live Google Sheets Link -->
-    <iframe id="liveDashboard" src="https://google.com"></iframe>
+    <iframe id="liveDashboard" src="https://docs.google.com/spreadsheets/d/1B-uVapCV3cWT175itYkkiDXLtzI0piBk76SZXciVFFM/preview?gid=1134585190"></iframe>
 
     <script>
         // Force the iframe canvas to silently pull fresh data every 30 seconds
         setInterval(function() {
             var iframe = document.getElementById('liveDashboard');
             
-            // Appending a random timestamp parameter tricks the browser cache 
-            // into fetching a brand new version of the sheet immediately.
-            var baseSrc = "https://google.com";
+            // Your Live Google Sheet URL (using preview mode to hide toolbars)
+            var baseSrc = "https://docs.google.com/spreadsheets/d/1B-uVapCV3cWT175itYkkiDXLtzI0piBk76SZXciVFFM/preview?gid=1134585190";
+            
+            // Appending a random timestamp parameter tricks the browser cache
             iframe.src = baseSrc + "&cachebust=" + new Date().getTime();
             
             console.log("Dashboard refreshed at: " + new Date().toLocaleTimeString());
