@@ -23,18 +23,17 @@
 </head>
 <body>
 
-    <!-- Clean Dashboard Link (No Toolbars/Editing Bars) -->
-    <iframe id="liveDashboard" src="https://docs.google.com/spreadsheets/d/e/2PACX-1v.../pubhtml?widget=true&amp;headers=false"></iframe>
+    <!-- Your Published Google Sheets Dashboard Link -->
+    <iframe id="liveDashboard" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQoWm7zK_n63skeRNF3TXpB5YKMHVOSwJrdmVO6nmRsX1oyatEbGzxiECAo6wSwVdJUMZ333Par-0Jf/pubhtml?gid=1242345636&amp;single=true"></iframe>
 
     <script>
-        // Force the iframe canvas to silently pull fresh data every 5 seconds
+        // Force the iframe to silently pull fresh data every 5 seconds
         setInterval(function() {
             var iframe = document.getElementById('liveDashboard');
             
-            // Using /pubhtml?gid=1134585190&single=true&widget=false&headers=false
-            var baseSrc = "https://docs.google.com/spreadsheets/d/1B-uVapCV3cWT175itYkkiDXLtzI0piBk76SZXciVFFM/pubhtml?gid=1134585190&single=true&widget=false&headers=false";
+            var baseSrc = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQoWm7zK_n63skeRNF3TXpB5YKMHVOSwJrdmVO6nmRsX1oyatEbGzxiECAo6wSwVdJUMZ333Par-0Jf/pubhtml?gid=1242345636&single=true";
             
-            // Cache buster forces browser to fetch latest updates instantly
+            // Cache buster forces the browser to pull live data updates instantly
             iframe.src = baseSrc + "&cachebust=" + new Date().getTime();
             
             console.log("Dashboard refreshed at: " + new Date().toLocaleTimeString());
